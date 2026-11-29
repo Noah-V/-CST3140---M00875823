@@ -173,7 +173,7 @@ nav a.active {
 
 .more-button {
 	position: absolute;
-	bottom: 34px;
+	bottom: 96px;
 	right: 7vw;
 	display: flex;
 	align-items: center;
@@ -199,4 +199,581 @@ nav a.active {
 	display: flex;
 	flex-direction: row;
 	gap: 20px;
+}
+
+body.coursework-page {
+	font-family: "Montserrat", sans-serif;
+	margin: 0;
+	padding: 0;
+	background-color: #ffffff;
+	color: #1f2937;
+	min-height: 100vh;
+}
+
+.shop-header {
+	padding: 18px 7vw;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background-color: #ffffff;
+	border-bottom: 1px solid #e5e7eb;
+	box-shadow: none;
+}
+
+.shop-logo a {
+	font-size: 22px;
+	font-weight: 800;
+	color: #1f2937;
+	text-decoration: none;
+}
+
+.shop-logo span {
+	color: #d60000;
+}
+
+.shop-nav ul {
+	list-style: none;
+	display: flex;
+	gap: 32px;
+	margin: 0;
+	padding: 0;
+}
+
+.shop-nav a {
+	color: #4b5563;
+	text-decoration: none;
+	font-size: 15px;
+	font-weight: 500;
+	transition: 0.2s;
+}
+
+.shop-nav a:hover,
+.shop-nav a.active {
+	color: #d60000;
+	font-weight: 700;
+}
+
+.shop-main {
+	max-width: 1320px;
+	margin: 0 auto;
+	padding: 28px 40px 100px;
+	box-sizing: border-box;
+}
+
+.shop-hero {
+	background: linear-gradient(135deg, #8b0000, #ff1a00);
+	border-radius: 16px;
+	padding: 48px 56px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 40px;
+	color: white;
+	margin-bottom: 48px;
+}
+
+.shop-hero-text {
+	max-width: 560px;
+}
+
+.shop-hero-tag {
+	display: inline-block;
+	font-size: 14px;
+	font-weight: 600;
+	color: #ffd6cc;
+	margin-bottom: 12px;
+}
+
+.shop-hero-text h1 {
+	font-size: clamp(28px, 3.2vw, 44px);
+	font-weight: 800;
+	line-height: 1.18;
+	margin: 0 0 28px;
+	color: #ffffff;
+}
+
+.shop-hero-actions {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+}
+
+.shop-hero-btn {
+	background-color: #ffffff;
+	color: #b30000;
+	padding: 12px 28px;
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: 0.25s;
+}
+
+.shop-hero-btn:hover {
+	background-color: #4d0000;
+	color: #ffffff;
+}
+
+.shop-hero-link {
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.shop-hero-link:hover {
+	text-decoration: underline;
+}
+
+.shop-hero-visual img {
+	width: 300px;
+	height: 220px;
+	object-fit: cover;
+	border-radius: 14px;
+	border: 5px solid #4d0000;
+	box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+}
+
+.lessons-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.lessons-toolbar h2 {
+	font-size: 24px;
+	font-weight: 700;
+	margin: 0;
+	color: #111827;
+}
+
+.sort-controls {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 14px;
+}
+
+.sort-controls select,
+.sort-dir-btn {
+	font-family: "Montserrat", sans-serif;
+	font-size: 13px;
+	padding: 8px 14px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	background-color: #ffffff;
+	color: #1f2937;
+	cursor: pointer;
+}
+
+.sort-dir-btn:hover {
+	border-color: #d60000;
+	color: #d60000;
+}
+
+.fetch-error-box {
+	text-align: center;
+	padding: 36px;
+	border: 1px solid #fecaca;
+	background-color: #fef2f2;
+	color: #991b1b;
+	border-radius: 12px;
+}
+
+.lessons-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+	gap: 24px;
+}
+
+.lesson-card {
+	display: flex;
+	flex-direction: column;
+	background-color: #ffffff;
+	border-radius: 12px;
+	transition: transform 0.2s ease;
+}
+
+.lesson-card:hover {
+	transform: translateY(-4px);
+}
+
+.lesson-card-image {
+	position: relative;
+	background-color: #f3f4f6;
+	border-radius: 12px;
+	height: 190px;
+	overflow: hidden;
+	margin-bottom: 12px;
+}
+
+.lesson-card-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.favorite-btn {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: none;
+	background-color: #d60000;
+	color: #ffffff;
+	font-size: 17px;
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+	transition: 0.2s;
+}
+
+.favorite-btn:hover {
+	background-color: #9b0000;
+	transform: scale(1.08);
+}
+
+.favorite-btn.active {
+	background-color: #8b0000;
+}
+
+.lesson-card-body {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	flex: 1;
+}
+
+.lesson-title {
+	font-size: 15px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.lesson-location {
+	font-size: 13px;
+	color: #6b7280;
+	margin: 0;
+}
+
+.lesson-spaces {
+	font-size: 12px;
+	color: #4b5563;
+	margin: 2px 0 10px;
+}
+
+.lesson-card-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: auto;
+	gap: 8px;
+}
+
+.lesson-price {
+	font-size: 16px;
+	font-weight: 700;
+	color: #111827;
+}
+
+.add-cart-btn {
+	font-family: "Montserrat", sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	padding: 7px 14px;
+	border-radius: 999px;
+	border: 1px solid #d1d5db;
+	background-color: #ffffff;
+	color: #374151;
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+.add-cart-btn:hover:not(:disabled) {
+	background-color: #d60000;
+	border-color: #d60000;
+	color: #ffffff;
+}
+
+.add-cart-btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.floating-cart-btn {
+	position: fixed;
+	bottom: 28px;
+	right: 28px;
+	z-index: 950;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 22px;
+	border-radius: 999px;
+	border: 2px solid #4d0000;
+	background-color: #161616;
+	color: #ffffff;
+	font-family: "Montserrat", sans-serif;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+	transition: transform 0.2s, background-color 0.2s;
+}
+
+.floating-cart-btn:hover:not(:disabled) {
+	transform: translateY(-3px);
+	background-color: #262626;
+}
+
+.floating-cart-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.floating-cart-badge {
+	background-color: #ff1a00;
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: 700;
+	min-width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 6px;
+}
+
+.cart-backdrop {
+	position: fixed;
+	inset: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	z-index: 1000;
+}
+
+.cart-drawer {
+	position: fixed;
+	top: 0;
+	right: 0;
+	width: 380px;
+	max-width: 92vw;
+	height: 100vh;
+	background-color: #161616;
+	color: #ffffff;
+	z-index: 1050;
+	display: flex;
+	flex-direction: column;
+	transform: translateX(100%);
+	transition: transform 0.3s ease;
+	box-shadow: -8px 0 30px rgba(0, 0, 0, 0.45);
+	font-family: "Montserrat", sans-serif;
+}
+
+.cart-drawer.open {
+	transform: translateX(0);
+}
+
+.cart-drawer-header {
+	padding: 22px 24px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 1px solid #2c2c2c;
+}
+
+.cart-drawer-header h2 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 800;
+	letter-spacing: 1px;
+	color: #ff3b24;
+}
+
+.cart-close-btn {
+	background: none;
+	border: none;
+	color: #ffffff;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+.cart-close-btn:hover {
+	color: #ff3b24;
+}
+
+.cart-drawer-body {
+	flex: 1;
+	overflow-y: auto;
+	padding: 20px 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.drawer-empty-text {
+	color: #9ca3af;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.drawer-cart-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.drawer-cart-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 14px;
+	background-color: #222222;
+	border-radius: 8px;
+}
+
+.drawer-item-info {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.drawer-item-title {
+	font-size: 14px;
+	font-weight: 700;
+	color: #ffffff;
+}
+
+.drawer-item-meta {
+	font-size: 12px;
+	color: #9ca3af;
+}
+
+.drawer-remove-btn {
+	background: none;
+	border: 1px solid #ef4444;
+	color: #ef4444;
+	font-family: "Montserrat", sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 5px 10px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.drawer-remove-btn:hover {
+	background-color: #ef4444;
+	color: #ffffff;
+}
+
+.drawer-checkout-form {
+	border-top: 1px solid #2c2c2c;
+	padding-top: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.drawer-checkout-form h3 {
+	margin: 0 0 4px;
+	font-size: 14px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+	color: #d1d5db;
+}
+
+.drawer-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.drawer-field label {
+	font-size: 12px;
+	color: #9ca3af;
+}
+
+.drawer-field input {
+	padding: 10px 12px;
+	border-radius: 6px;
+	border: 1px solid #374151;
+	background-color: #222222;
+	color: #ffffff;
+	font-family: "Montserrat", sans-serif;
+	font-size: 13px;
+}
+
+.drawer-field input:focus {
+	outline: none;
+	border-color: #ff3b24;
+}
+
+.drawer-error-box {
+	padding: 10px 12px;
+	border-radius: 6px;
+	background-color: #450a0a;
+	border: 1px solid #ef4444;
+	color: #fecaca;
+	font-size: 12px;
+}
+
+.cart-drawer-footer {
+	padding: 18px 24px 24px;
+	border-top: 1px solid #2c2c2c;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.drawer-total-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.drawer-checkout-btn {
+	width: 100%;
+	padding: 14px;
+	border: none;
+	border-radius: 6px;
+	background-color: #ff1a00;
+	color: #ffffff;
+	font-family: "Montserrat", sans-serif;
+	font-size: 14px;
+	font-weight: 800;
+	letter-spacing: 1px;
+	cursor: pointer;
+	transition: 0.2s;
+	box-sizing: border-box;
+}
+
+.drawer-checkout-btn:hover:not(:disabled) {
+	background-color: #cc1400;
+}
+
+.drawer-checkout-btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
 }

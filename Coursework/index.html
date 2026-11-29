@@ -57,6 +57,26 @@
 			</a>
 		</section>
 
+		<button class="floating-cart-btn" id="homeCartBtn" aria-label="Open cart">
+			<span class="floating-cart-icon">🛒</span>
+			<span class="floating-cart-label">Cart</span>
+		</button>
+
+		<div class="cart-backdrop" id="homeCartBackdrop" style="display: none"></div>
+
+		<aside class="cart-drawer" id="homeCartDrawer">
+			<div class="cart-drawer-header">
+				<h2>YOUR CART</h2>
+				<button class="cart-close-btn" id="homeCartClose" aria-label="Close cart">&times;</button>
+			</div>
+			<div class="cart-drawer-body">
+				<p class="drawer-empty-text">Head over to the Coursework page to add lessons and complete your booking.</p>
+			</div>
+			<div class="cart-drawer-footer">
+				<a href="Coursework.html" class="drawer-checkout-btn" style="display: block; text-align: center; text-decoration: none">BROWSE LESSONS</a>
+			</div>
+		</aside>
+
 		<script src="script.js"></script>
 	</body>
 </html>

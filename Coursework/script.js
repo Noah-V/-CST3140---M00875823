@@ -10,3 +10,19 @@ lessonIcons.forEach(function (icon) {
 		heroImage.src = icon.dataset.image;
 	});
 });
+
+const homeCartBtn = document.getElementById("homeCartBtn");
+const homeCartDrawer = document.getElementById("homeCartDrawer");
+const homeCartBackdrop = document.getElementById("homeCartBackdrop");
+const homeCartClose = document.getElementById("homeCartClose");
+
+function toggleHomeCart() {
+	const isOpen = homeCartDrawer.classList.toggle("open");
+	homeCartBackdrop.style.display = isOpen ? "block" : "none";
+}
+
+if (homeCartBtn) {
+	homeCartBtn.addEventListener("click", toggleHomeCart);
+	homeCartClose.addEventListener("click", toggleHomeCart);
+	homeCartBackdrop.addEventListener("click", toggleHomeCart);
+}

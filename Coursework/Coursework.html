@@ -3,99 +3,143 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Task 4 Coursework</title>
+		<title>Lesson Store - Coursework</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="./styles.css" />
 		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-		<link rel="stylesheet" href="./styles.css"></link>
 	</head>
-	<body>
-    <header>
-      <div class="logo">
-        <h2>Lesson Store</h2>
-      </div>
-      <nav>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="Coursework.html">Coursework</a></li>
-          <li><a href="Github.html ">About</a></li>
-        </ul>
-      </nav>
-    </header>
+	<body class="coursework-page">
 		<div id="app">
-			<div
-				v-if="fetchError"
-				role="alert"
-				style="text-align: center; padding: 2rem">
-				<h1>404 - Lessons Not Found</h1>
-				<p>{{fetchErrorMessage || "The lessons could not be loaded. Please try again later."}}</p>
-			</div>
-			<div
-				v-else-if="!cartDetails.displayCart"
-				id="lessonDeets"
-				style="border: 1rem; height: 500px; border-color: black; border-width: 1rem; display: flex; align-items: center; flex-direction: column">
-        <div>
-          <label for="sortType">Sort By:</label>
-          <select v-model="sortType" id="sortType">
-            <option value="subject">Subject</option>
-            <option value="location">Location</option>
-            <option value="price">Price</option>
-            <option value="availability">Availability</option>
-          </select>
-          <button v-on:click="asc = !asc">{{asc ? 'Ascending' : 'Descending'}}</button>
-        </div>
-				<div v-for="lesson in sortedLessons">
-					<h3>Subject: {{lesson.subject}}</h3>
-					<h3>Location: {{lesson.location}}</h3>
-					<h3>Price: {{lesson.price}}</h3>
-					<h3>Availability: {{lesson.availability}}</h3>
-					<img v-bind:src="baseUrl + '/' + lesson.imageProps.path" v-bind:alt="lesson.imageProps.alt" width="300" style="margin-bottom: 10px" />
-					<button v-bind:disabled="!canAddToCart(lesson)" v-on:click="addToCart(lesson.id)" style="margin-bottom: 10px">Add To Cart</button>
+			<header class="shop-header">
+				<div class="shop-logo">
+					<a href="index.html"><span>Lesson</span>Store</a>
 				</div>
-				<button v-bind:disabled="cartDetails.cart.length === 0" v-on:click="toggleCart()" style="margin-bottom: 10px">Check Out</button>
-			</div>
-			<div v-else>
-				<div>
-					<div style="display: flex; justify-content: space-between">
-						<h1>Shopping Cart</h1>
-						<button v-on:click="toggleCart()">Back</button>
+				<nav class="shop-nav">
+					<ul>
+						<li><a href="index.html">Home</a></li>
+						<li><a href="Coursework.html" class="active">Coursework</a></li>
+						<li><a href="Github.html">About</a></li>
+					</ul>
+				</nav>
+			</header>
+
+			<main class="shop-main">
+				<section class="shop-hero">
+					<div class="shop-hero-text">
+						<h1>Level Up Your Skills &mdash; Book After-School Lessons Today</h1>
+						<div class="shop-hero-actions">
+							<a href="#lessons-section" class="shop-hero-btn">Book Now</a>
+							<a href="#lessons-section" class="shop-hero-link">Explore Lessons &rarr;</a>
+						</div>
 					</div>
-					<div class="customer-input-forms">
-						<div>
+					<div class="shop-hero-visual">
+						<img src="./images/computer-science.png" alt="Featured lesson" />
+					</div>
+				</section>
+
+				<section id="lessons-section" class="lessons-section">
+					<div class="lessons-toolbar">
+						<h2>Available Lessons</h2>
+						<div class="sort-controls">
+							<label for="sortType">Sort By:</label>
+							<select v-model="sortType" id="sortType">
+								<option value="subject">Subject</option>
+								<option value="location">Location</option>
+								<option value="price">Price</option>
+								<option value="availability">Availability</option>
+							</select>
+							<button class="sort-dir-btn" v-on:click="asc = !asc">{{asc ? 'Ascending ↑' : 'Descending ↓'}}</button>
+						</div>
+					</div>
+
+					<div v-if="fetchError" role="alert" class="fetch-error-box">
+						<h3>404 - Lessons Not Found</h3>
+						<p>{{fetchErrorMessage || "The lessons could not be loaded. Please try again later."}}</p>
+					</div>
+
+					<div v-else class="lessons-grid">
+						<div v-for="lesson in sortedLessons" :key="lesson.id" class="lesson-card">
+							<div class="lesson-card-image">
+								<img v-bind:src="baseUrl + '/' + lesson.imageProps.path" v-bind:alt="lesson.imageProps.alt" />
+								<button
+									type="button"
+									class="favorite-btn"
+									v-bind:class="{ active: isFavorite(lesson.id) }"
+									v-on:click="toggleFavorite(lesson.id)"
+									aria-label="Favorite lesson">
+									{{isFavorite(lesson.id) ? '♥' : '♡'}}
+								</button>
+							</div>
+							<div class="lesson-card-body">
+								<h3 class="lesson-title">{{lesson.subject}}</h3>
+								<p class="lesson-location">{{lesson.location}}</p>
+								<p class="lesson-spaces">Spaces left: <strong>{{lesson.availability}}</strong></p>
+								<div class="lesson-card-footer">
+									<span class="lesson-price">Rs {{lesson.price}}</span>
+									<button class="add-cart-btn" v-bind:disabled="!canAddToCart(lesson)" v-on:click="addToCart(lesson.id)">Add to Cart</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<button class="floating-cart-btn" v-bind:disabled="cartDetails.cart.length === 0" v-on:click="toggleCart()" aria-label="Toggle shopping cart">
+				<span class="floating-cart-icon">🛒</span>
+				<span class="floating-cart-label">{{cartDetails.displayCart ? 'Close' : 'Cart'}}</span>
+				<span class="floating-cart-badge">{{numberOfItems}}</span>
+			</button>
+
+			<div v-if="cartDetails.displayCart" class="cart-backdrop" v-on:click="toggleCart()"></div>
+
+			<aside class="cart-drawer" v-bind:class="{ open: cartDetails.displayCart }">
+				<div class="cart-drawer-header">
+					<h2>YOUR CART</h2>
+					<button class="cart-close-btn" v-on:click="toggleCart()" aria-label="Close cart">&times;</button>
+				</div>
+
+				<div class="cart-drawer-body">
+					<ul class="drawer-cart-list">
+						<template v-for="lesson in lessons" :key="lesson.id">
+							<li v-if="getLessonCopies(lesson.id) > 0" class="drawer-cart-item">
+								<div class="drawer-item-info">
+									<span class="drawer-item-title">{{lesson.subject}}</span>
+									<span class="drawer-item-meta">{{lesson.location}} &middot; {{getLessonCopies(lesson.id)}} slot(s)</span>
+								</div>
+								<button class="drawer-remove-btn" v-on:click="removeCartItem(lesson)">Remove</button>
+							</li>
+						</template>
+					</ul>
+
+					<div class="drawer-checkout-form">
+						<h3>Checkout Details</h3>
+						<div class="drawer-field">
 							<label>First Name</label>
-							<input v-model="order.firstName" />
+							<input v-model="order.firstName" placeholder="Enter first name" />
 						</div>
-						<div>
+						<div class="drawer-field">
 							<label>Last Name</label>
-							<input v-model="order.lastName" />
+							<input v-model="order.lastName" placeholder="Enter last name" />
 						</div>
-						<div>
+						<div class="drawer-field">
 							<label>Telephone</label>
-							<input type="tel" v-model="order.telephone" />
+							<input type="tel" v-model="order.telephone" placeholder="Enter phone number" />
 						</div>
 					</div>
-					<div style="display: flex; align-items: center; text-align: center; gap: 10px">
-						<button v-bind:disabled="!canCheckOut" v-on:click="toggleCheckoutMessage()">Checkout</button>
-						<div v-if="cartDetails.showCheckoutCount">{{numberOfItems}}</div>
-					</div>
-					<div
-						v-if="orderError"
-						role="alert"
-						style="margin-top: 12px; padding: 10px 14px; border: 1px solid #d32f2f; background-color: #fdecea; color: #b71c1c; border-radius: 4px">
-						<strong>Order failed:</strong> {{orderError}}
-					</div>
-					<div class="cart-summary">
-	          <h2>Cart Summary</h2>
-	          <ul class="cart-item-list">
-              <template v-for="lesson in lessons" :key="lesson.id">
-                <li v-if="getLessonCopies(lesson.id) > 0" class="cart-item">
-                {{lesson.subject}}
-                <div>{{getLessonCopies(lesson.id)}} items</div>
-                <button v-on:click="removeCartItem(lesson)">Remove Cart Item</button>
-                </li>
-              </template>
-	          </ul>
-          </div>
+
+					<div v-if="orderError" role="alert" class="drawer-error-box"><strong>Order failed:</strong> {{orderError}}</div>
 				</div>
-			</div>
+
+				<div class="cart-drawer-footer">
+					<div class="drawer-total-row">
+						<span>TOTAL ({{numberOfItems}} items)</span>
+						<span>Rs {{cartTotal}}</span>
+					</div>
+					<button class="drawer-checkout-btn" v-bind:disabled="!canCheckOut" v-on:click="toggleCheckoutMessage()">CHECKOUT</button>
+				</div>
+			</aside>
 		</div>
 		<script type="module">
 			const { createApp } = Vue;
@@ -103,11 +147,12 @@
 			createApp({
 				data() {
 					return {
-            asc: true,
-            baseUrl: "http://localhost:3000",
+						asc: true,
+						baseUrl: "http://localhost:3000",
 						fetchError: false,
 						fetchErrorMessage: "",
 						orderError: "",
+						favorites: [],
 						cartDetails: {
 							cart: [],
 							displayCart: false,
@@ -119,18 +164,17 @@
 							lastName: "",
 							telephone: "",
 						},
-            sortType: "price",
+						sortType: "price",
 					};
 				},
 
-        created(){
-          this.fetchLessonData();
-        },
+				created() {
+					this.fetchLessonData();
+				},
 
 				computed: {
 					canCheckOut() {
 						if (this.order.firstName === "" || this.order.lastName === "" || this.order.telephone === "") {
-							console.log("Cannot checkout");
 							return false;
 						} else {
 							return true;
@@ -140,44 +184,61 @@
 					numberOfItems() {
 						return this.cartDetails.cart.length;
 					},
-          
-          sortedLessons(){
-            const sortDirection = this.asc ? 1 : -1;
-            const sortedLessons = [...this.lessons].sort((a, b) => {
-              const aValue = a[this.sortType];
-              const bValue = b[this.sortType];
-              
-              if(this.sortType === "price"){
-                const numA = Number(String(aValue).replace(/,/g, ""));
-                const numB = Number(String(bValue).replace(/,/g, ""));
-                return (numA - numB) * sortDirection;
-              }else if(typeof aValue === "string" && typeof bValue === "string"){
-                return aValue.localeCompare(bValue) * sortDirection;
-              }
-              else if(typeof aValue === "number" && typeof bValue === "number"){
-                return (aValue - bValue) * sortDirection;
-              }
-            })
-            return sortedLessons
-          },
 
+					cartTotal() {
+						let total = 0;
+						for (let i = 0; i < this.cartDetails.cart.length; i++) {
+							const lesson = this.lessons.find((item) => item.id === this.cartDetails.cart[i]);
+							if (lesson) {
+								total += Number(String(lesson.price).replace(/,/g, ""));
+							}
+						}
+						return total.toLocaleString();
+					},
+
+					sortedLessons() {
+						const sortDirection = this.asc ? 1 : -1;
+						const sortedLessons = [...this.lessons].sort((a, b) => {
+							const aValue = a[this.sortType];
+							const bValue = b[this.sortType];
+
+							if (this.sortType === "price") {
+								const numA = Number(String(aValue).replace(/,/g, ""));
+								const numB = Number(String(bValue).replace(/,/g, ""));
+								return (numA - numB) * sortDirection;
+							} else if (typeof aValue === "string" && typeof bValue === "string") {
+								return aValue.localeCompare(bValue) * sortDirection;
+							} else if (typeof aValue === "number" && typeof bValue === "number") {
+								return (aValue - bValue) * sortDirection;
+							}
+						});
+						return sortedLessons;
+					},
 				},
 
-
-
 				methods: {
+					toggleFavorite(lessonId) {
+						const index = this.favorites.indexOf(lessonId);
+						if (index === -1) {
+							this.favorites.push(lessonId);
+						} else {
+							this.favorites.splice(index, 1);
+						}
+					},
+
+					isFavorite(lessonId) {
+						return this.favorites.includes(lessonId);
+					},
+
 					addToCart(id) {
 						var lessons = this.lessons;
 						for (var i = 0; i < lessons.length; i++) {
 							if (lessons[i].id === id) {
 								this.cartDetails.cart.push(lessons[i].id);
-                this.getLessonCopies(lessons[i].id)
-                console.log(JSON.stringify(this.cartDetails.cart, null, 2))
 								lessons[i].availability -= 1;
-								console.log(lessons[i].availability);
 							}
 						}
-					},  
+					},
 
 					canAddToCart(lesson) {
 						var lessons = this.lessons;
@@ -191,29 +252,28 @@
 
 					getLessonCopies(lessonId) {
 						var cartItemCopies = this.cartDetails.cart.filter((cartItemId) => cartItemId === lessonId).length;
-            console.log("Lesson id" + lessonId + " has " + cartItemCopies + "copies")
-            return cartItemCopies;
+						return cartItemCopies;
 					},
 
-          removeCartItem(lesson){
-            const cart = this.cartDetails.cart;
-            const index = cart.findLastIndex(itemId => itemId === lesson.id)
-            if(index !== -1){              
-              cart.splice(index, 1);
-              lesson.availability += 1;
-            }
-            if(cart.length < 1){
-              this.toggleCart();
-            }
-          },
+					removeCartItem(lesson) {
+						const cart = this.cartDetails.cart;
+						const index = cart.findLastIndex((itemId) => itemId === lesson.id);
+						if (index !== -1) {
+							cart.splice(index, 1);
+							lesson.availability += 1;
+						}
+						if (cart.length < 1) {
+							this.toggleCart();
+						}
+					},
 
 					toggleCart() {
-            this.orderError = "";
-             if (this.cartDetails.cart.length === 0) {
-              this.cartDetails.displayCart = false;
-          } else {
-              this.cartDetails.displayCart = !this.cartDetails.displayCart;
-            }
+						this.orderError = "";
+						if (this.cartDetails.cart.length === 0) {
+							this.cartDetails.displayCart = false;
+						} else {
+							this.cartDetails.displayCart = !this.cartDetails.displayCart;
+						}
 					},
 
 					async toggleCheckoutMessage() {
@@ -224,7 +284,7 @@
 						}
 						const uniqueLessonIds = [...new Set(this.cartDetails.cart)];
 						for (let i = 0; i < uniqueLessonIds.length; i++) {
-							const lesson = this.lessons.find(item => item.id === uniqueLessonIds[i]);
+							const lesson = this.lessons.find((item) => item.id === uniqueLessonIds[i]);
 							if (lesson) {
 								const updated = await this.updateLesson(lesson);
 								if (!updated) {
@@ -241,84 +301,84 @@
 						await this.fetchLessonData();
 					},
 
-          async updateLesson(lesson){
-            let updateBody = {
-              availability: lesson.availability
-            };
-            const url = this.baseUrl + "/lessons/" + lesson._id;
-            const options = {
-              method: 'PUT',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(updateBody)
-            };
-            try {
-              const response = await fetch(url, options);
-              let result = {};
-              try {
-                result = await response.json();
-              } catch (e) {}
-              console.log(result);
-              if (!response.ok) {
-                this.orderError = result.error || ("Server error (" + response.status + "): could not update lesson availability.");
-                return false;
-              }
-              return true;
-            } catch (error) {
-              console.error('Failed to update lesson:', error);
-              this.orderError = "Could not reach the server to update lesson availability.";
-              return false;
-            }
-          },
+					async updateLesson(lesson) {
+						let updateBody = {
+							availability: lesson.availability,
+						};
+						const url = this.baseUrl + "/lessons/" + lesson._id;
+						const options = {
+							method: "PUT",
+							headers: {
+								"Content-Type": "application/json",
+							},
+							body: JSON.stringify(updateBody),
+						};
+						try {
+							const response = await fetch(url, options);
+							let result = {};
+							try {
+								result = await response.json();
+							} catch (e) {}
+							console.log(result);
+							if (!response.ok) {
+								this.orderError = result.error || "Server error (" + response.status + "): could not update lesson availability.";
+								return false;
+							}
+							return true;
+						} catch (error) {
+							console.error("Failed to update lesson:", error);
+							this.orderError = "Backend error.";
+							return false;
+						}
+					},
 
-          async postOrder(){
-            const url = this.baseUrl + '/orders';
-            const newOrder = {
-              firstName: this.order.firstName,
-              lastName: this.order.lastName,
-              telephone: this.order.telephone,
-              lessonIDs: [...this.cartDetails.cart],
-              spaces: this.cartDetails.cart.length,
-            };
-            const options = {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(newOrder)
-            };
-            try {
-              const response = await fetch(url, options);
-              let result = {};
-              try {
-                result = await response.json();
-              } catch (e) {}
-              console.log(result);
-              if (!response.ok) {
-                this.orderError = result.error || ("Server error (" + response.status + "): could not submit order.");
-                return false;
-              }
-              this.orderError = "";
-              return true;
-            } catch (error) {
-              console.error('Failed to send order:', error);
-              this.orderError = "Could not reach the server. Please check that the backend is running.";
-              return false;
-            }
-          },
+					async postOrder() {
+						const url = this.baseUrl + "/orders";
+						const newOrder = {
+							firstName: this.order.firstName,
+							lastName: this.order.lastName,
+							telephone: this.order.telephone,
+							lessonIDs: [...this.cartDetails.cart],
+							spaces: this.cartDetails.cart.length,
+						};
+						const options = {
+							method: "POST",
+							headers: {
+								"Content-Type": "application/json",
+							},
+							body: JSON.stringify(newOrder),
+						};
+						try {
+							const response = await fetch(url, options);
+							let result = {};
+							try {
+								result = await response.json();
+							} catch (e) {}
+							console.log(result);
+							if (!response.ok) {
+								this.orderError = result.error || "Server error (" + response.status + "): could not submit order.";
+								return false;
+							}
+							this.orderError = "";
+							return true;
+						} catch (error) {
+							console.error("Failed to send order:", error);
+							this.orderError = "Backend error.";
+							return false;
+						}
+					},
 
-          async fetchLessonData(){
-            const url = this.baseUrl + '/lessons';
+					async fetchLessonData() {
+						const url = this.baseUrl + "/lessons";
 						try {
 							const response = await fetch(url);
-              console.log(response)
+							console.log(response);
 							if (!response.ok) {
-                let errData = {};
-                try {
-                  errData = await response.json();
-                } catch (e) {}
-								this.fetchErrorMessage = errData.error || ("Server error (" + response.status + "): could not load lessons.");
+								let errData = {};
+								try {
+									errData = await response.json();
+								} catch (e) {}
+								this.fetchErrorMessage = errData.error || "Server error (" + response.status + "): could not load lessons.";
 								this.fetchError = true;
 								return;
 							}
@@ -326,9 +386,9 @@
 						} catch (error) {
 							this.fetchErrorMessage = "Could not connect to the server. Make sure the backend is running.";
 							this.fetchError = true;
-							console.error('Failed to fetch lessons:', error);
+							console.error("Failed to fetch lessons:", error);
 						}
-          }
+					},
 				},
 			}).mount("#app");
 		</script>
