@@ -118,14 +118,17 @@
 						<div class="drawer-field">
 							<label>First Name</label>
 							<input v-model="order.firstName" placeholder="Enter first name" />
+							<span v-if="order.firstName && !isFirstNameValid" class="drawer-field-error">First name must contain letters only</span>
 						</div>
 						<div class="drawer-field">
 							<label>Last Name</label>
 							<input v-model="order.lastName" placeholder="Enter last name" />
+							<span v-if="order.lastName && !isLastNameValid" class="drawer-field-error">Last name must contain letters only</span>
 						</div>
 						<div class="drawer-field">
 							<label>Telephone</label>
 							<input type="tel" v-model="order.telephone" placeholder="Enter phone number" />
+							<span v-if="order.telephone && !isPhoneValid" class="drawer-field-error">Phone must contain numbers only</span>
 						</div>
 					</div>
 
@@ -177,12 +180,23 @@
 						return this.local ? "http://localhost:3000" : "https://cst3144-m00875823-backend-server.onrender.com";
 					},
 
+					isFirstNameValid() {
+						const nameRegex = /^[A-Za-z\s]+$/;
+						return nameRegex.test(this.order.firstName.trim());
+					},
+
+					isLastNameValid() {
+						const nameRegex = /^[A-Za-z\s]+$/;
+						return nameRegex.test(this.order.lastName.trim());
+					},
+
+					isPhoneValid() {
+						const phoneRegex = /^[0-9]+$/;
+						return phoneRegex.test(this.order.telephone.trim());
+					},
+
 					canCheckOut() {
-						if (this.order.firstName === "" || this.order.lastName === "" || this.order.telephone === "") {
-							return false;
-						} else {
-							return true;
-						}
+						return this.isFirstNameValid && this.isLastNameValid && this.isPhoneValid;
 					},
 
 					numberOfItems() {

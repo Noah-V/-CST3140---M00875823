@@ -728,6 +728,11 @@ body.coursework-page {
 	border-color: #ff3b24;
 }
 
+.drawer-field-error {
+	font-size: 11px;
+	color: #f87171;
+}
+
 .drawer-error-box {
 	padding: 10px 12px;
 	border-radius: 6px;

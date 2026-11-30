@@ -1,0 +1,74 @@
+{
+  "info": {
+    "_postman_id": "deac9c14-5b57-4bfc-980e-53287d11f124",
+    "name": "Orders",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "22422389"
+  },
+  "item": [
+    {
+      "name": "Add Order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Check if response has key acknowledged that is true\", function(){\r\n    var responseJson = pm.response.json();\r\n    pm.expect(responseJson.acknowledged).to.eql(true);\r\n})\r\n\r\npm.test(\"Check if order deletes from the db after post is run\", function(){\r\n    var responseJson = pm.response.json();\r\n    pm.environment.set(\"id_to_delete\", responseJson.insertedId);\r\n})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n    \"firstName\":\"Penelope\", \r\n    \"lastName\":\"Pacman Push then automatically delete test\", \r\n    \"title\":\"Ms\", \r\n    \"telephone\":\"01234 555 535\", \r\n    \"cart\":[1005, 1004] \r\n} ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/orders",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
