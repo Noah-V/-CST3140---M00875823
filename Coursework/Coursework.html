@@ -43,6 +43,18 @@
 					<div class="lessons-toolbar">
 						<h2>Available Lessons</h2>
 						<div class="sort-controls">
+							<input
+								type="text"
+								v-model="searchQuery"
+								v-on:input="searchLessons"
+								placeholder="Search lessons..."
+								class="search-input" />
+							<select v-model="selectedTeacher" v-on:change="filterByTeacher" aria-label="Filter by teacher">
+								<option value="">All Teachers</option>
+								<option v-for="teacher in teachers" :key="teacher.id" v-bind:value="teacher.id">
+									{{teacher.firstName}} {{teacher.lastName}}
+								</option>
+							</select>
 							<label for="sortType">Sort By:</label>
 							<select v-model="sortType" id="sortType">
 								<option value="subject">Subject</option>
@@ -75,6 +87,7 @@
 							<div class="lesson-card-body">
 								<h3 class="lesson-title">{{lesson.subject}}</h3>
 								<p class="lesson-location">{{lesson.location}}</p>
+								<p v-if="getTeacherName(lesson.id)" class="lesson-teacher">Teacher: {{getTeacherName(lesson.id)}}</p>
 								<p class="lesson-spaces">Spaces left: <strong>{{lesson.availability}}</strong></p>
 								<div class="lesson-card-footer">
 									<span class="lesson-price">Rs {{lesson.price}}</span>
@@ -162,6 +175,9 @@
 							showCheckoutCount: false,
 						},
 						lessons: [],
+						teachers: [],
+						selectedTeacher: "",
+						searchQuery: "",
 						order: {
 							firstName: "",
 							lastName: "",
@@ -173,6 +189,7 @@
 
 				created() {
 					this.fetchLessonData();
+					this.fetchTeachers();
 				},
 
 				computed: {
@@ -383,6 +400,61 @@
 							console.error("Failed to send order:", error);
 							this.orderError = "Backend error.";
 							return false;
+						}
+					},
+
+					getTeacherName(lessonId) {
+						const teacher = this.teachers.find((t) => Array.isArray(t.lessonIDs) && t.lessonIDs.includes(lessonId));
+						return teacher ? teacher.firstName + " " + teacher.lastName : "";
+					},
+
+					async fetchTeachers() {
+						const url = this.baseUrl + "/teachers";
+						try {
+							const response = await fetch(url);
+							if (!response.ok) {
+								return;
+							}
+							this.teachers = await response.json();
+						} catch (error) {
+							console.error("Failed to fetch teachers:", error);
+						}
+					},
+
+					async searchLessons() {
+						this.selectedTeacher = "";
+						const q = this.searchQuery.trim();
+						if (q === "") {
+							await this.fetchLessonData();
+							return;
+						}
+						const url = this.baseUrl + "/search?q=" + encodeURIComponent(q);
+						try {
+							const response = await fetch(url);
+							if (!response.ok) {
+								return;
+							}
+							this.lessons = await response.json();
+						} catch (error) {
+							console.error("Failed to search lessons:", error);
+						}
+					},
+
+					async filterByTeacher() {
+						this.searchQuery = "";
+						if (this.selectedTeacher === "") {
+							await this.fetchLessonData();
+							return;
+						}
+						const url = this.baseUrl + "/teachers/" + this.selectedTeacher + "/lessons";
+						try {
+							const response = await fetch(url);
+							if (!response.ok) {
+								return;
+							}
+							this.lessons = await response.json();
+						} catch (error) {
+							console.error("Failed to filter lessons by teacher:", error);
 						}
 					},
 
