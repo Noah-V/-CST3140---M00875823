@@ -43,12 +43,7 @@
 					<div class="lessons-toolbar">
 						<h2>Available Lessons</h2>
 						<div class="sort-controls">
-							<input
-								type="text"
-								v-model="searchQuery"
-								v-on:input="searchLessons"
-								placeholder="Search lessons..."
-								class="search-input" />
+							<input type="text" v-model="searchQuery" v-on:input="searchLessons" placeholder="Search lessons..." class="search-input" />
 							<select v-model="selectedTeacher" v-on:change="filterByTeacher" aria-label="Filter by teacher">
 								<option value="">All Teachers</option>
 								<option v-for="teacher in teachers" :key="teacher.id" v-bind:value="teacher.id">
@@ -62,7 +57,7 @@
 								<option value="price">Price</option>
 								<option value="availability">Availability</option>
 							</select>
-							<button class="sort-dir-btn" v-on:click="asc = !asc">{{asc ? 'Ascending ↑' : 'Descending ↓'}}</button>
+							<button class="sort-dir-btn" v-on:click="asc = !asc">{{asc ? 'Ascending ' : 'Descending '}}</button>
 						</div>
 					</div>
 
