@@ -1,0 +1,82 @@
+{
+  "info": {
+    "_postman_id": "5a7c8e93-6132-44eb-b413-a3e6a2e71f37",
+    "name": "Lessons",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "22422389"
+  },
+  "item": [
+    {
+      "name": "Get Lessons",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function(){ pm.response.to.have.status(200); }); "
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/lessons",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "lessons"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Lessons",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function(){ pm.response.to.have.status(200); }); \r\npm.test(\"Check if response from server behaves as expected with Object ID of target lesson\", function(){\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.matchedCount).to.eql(1);\r\n})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n        \"id\": 1006,\r\n        \"subject\": \"Philosophy updated test\",\r\n        \"location\": \"Port Louis\",\r\n        \"price\": \"35,000\",\r\n        \"imageProps\": {\r\n            \"path\": \"images/class3.png\",\r\n            \"alt\": \"Picture of classroom\"\r\n        },\r\n        \"availability\": 5\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/lessons/:_id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "lessons",
+            ":_id"
+          ],
+          "variable": [
+            {
+              "key": "_id",
+              "value": "6b073598441c57ffefd14e25"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

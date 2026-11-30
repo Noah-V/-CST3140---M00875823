@@ -148,7 +148,7 @@
 				data() {
 					return {
 						asc: true,
-						baseUrl: "https://cst3144-m00875823-backend-server.onrender.com",
+						local: false,
 						fetchError: false,
 						fetchErrorMessage: "",
 						orderError: "",
@@ -173,6 +173,10 @@
 				},
 
 				computed: {
+					baseUrl() {
+						return this.local ? "http://localhost:3000" : "https://cst3144-m00875823-backend-server.onrender.com";
+					},
+
 					canCheckOut() {
 						if (this.order.firstName === "" || this.order.lastName === "" || this.order.telephone === "") {
 							return false;

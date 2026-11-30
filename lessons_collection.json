@@ -1,0 +1,122 @@
+[
+	{
+		"_id": "6b073598441c57ffefd14e20",
+		"id": 1001,
+		"subject": "Computer Science",
+		"location": "Mauritius",
+		"price": "2,000",
+		"imageProps": {
+			"path": "images/computer-science.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 5
+	},
+	{
+		"_id": "6b073598441c57ffefd14e21",
+		"id": 1002,
+		"subject": "Mathematics",
+		"location": "Mauritius",
+		"price": "1,000",
+		"imageProps": {
+			"path": "images/mathematics.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 5
+	},
+	{
+		"_id": "6b073598441c57ffefd14e22",
+		"id": 1003,
+		"subject": "Law",
+		"location": "Mauritius",
+		"price": "3,000",
+		"imageProps": {
+			"path": "images/law.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 4
+	},
+	{
+		"_id": "6b073598441c57ffefd14e23",
+		"id": 1004,
+		"subject": "Agriculture",
+		"location": "Hendon",
+		"price": "13,000",
+		"imageProps": {
+			"path": "images/agriculture.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 5
+	},
+	{
+		"_id": "6b073598441c57ffefd14e24",
+		"id": 1005,
+		"subject": "Cyber Security",
+		"location": "Dubai",
+		"price": "9,000",
+		"imageProps": {
+			"path": "images/cybersecurity.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 5
+	},
+	{
+		"_id": "6b073598441c57ffefd14e25",
+		"id": 1006,
+		"subject": "Philosophy updated test",
+		"location": "Port Louis",
+		"price": "35,000",
+		"imageProps": {
+			"path": "images/class3.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 5
+	},
+	{
+		"_id": "6b073598441c57ffefd14e26",
+		"id": 1007,
+		"subject": "British History",
+		"location": "UK",
+		"price": "500",
+		"imageProps": {
+			"path": "images/mathematics.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 5
+	},
+	{
+		"_id": "6b073598441c57ffefd14e27",
+		"id": 1008,
+		"subject": "Branding",
+		"location": "Mauritius",
+		"price": "34,000",
+		"imageProps": {
+			"path": "images/class3.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 5
+	},
+	{
+		"_id": "6b073598441c57ffefd14e28",
+		"id": 1009,
+		"subject": "AI and Machine Learning",
+		"location": "Hendon",
+		"price": "35,000",
+		"imageProps": {
+			"path": "images/class3.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 5
+	},
+	{
+		"_id": "6b073598441c57ffefd14e29",
+		"id": 1010,
+		"subject": "Computer Science",
+		"location": "Mauritius",
+		"price": "4,000",
+		"imageProps": {
+			"path": "images/class3.png",
+			"alt": "Picture of classroom"
+		},
+		"availability": 4
+	}
+]
